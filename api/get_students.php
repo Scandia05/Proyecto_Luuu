@@ -6,7 +6,6 @@ session_start();
 header('Content-Type: application/json');
 
 // Medida de seguridad: Verifica si el usuario ha iniciado sesión y si tiene el rol de 'administrador'.
-// Si no cumple las condiciones, detiene la ejecución y envía un mensaje de error.
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'administrador') {
     echo json_encode(['success' => false, 'message' => 'Acceso no autorizado.']);
     exit;
@@ -17,9 +16,9 @@ require_once '../config/db.php';
 
 try {
     // Prepara la consulta SQL para obtener los datos de los estudiantes.
-    // Se unen las tablas 'users', 'students' y 'careers' para obtener toda la información necesaria.
     $query = "
         SELECT 
+            u.id, -- ===== CAMBIO AQUÍ: Se añade el ID del usuario =====
             u.full_name, 
             u.email, 
             s.payment_status,
@@ -41,9 +40,6 @@ try {
 
 } catch (PDOException $e) {
     // Si ocurre un error durante la consulta a la base de datos, se captura la excepción.
-    // Se envía una respuesta de error en formato JSON.
-    // En un entorno real, sería bueno registrar el error: error_log($e->getMessage());
     echo json_encode(['success' => false, 'message' => 'Error al consultar la base de datos.']);
 }
 ?>
-

@@ -1,83 +1,98 @@
-<!-- views/admin_view.php -->
-<!-- Este es el contenido específico que ve el administrador -->
 <div id="admin-dashboard" class="space-y-8">
 
-    <!-- Sección de Resumen con Tarjetas -->
     <div>
         <h2 class="text-2xl font-bold text-gray-800 mb-4">Resumen General</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Tarjeta Total Estudiantes -->
-            <div class="bg-blue-50 p-6 rounded-lg shadow-md flex items-center space-x-4">
-                <div class="bg-blue-200 p-3 rounded-full">
+
+            <div id="card-total-students" class="summary-card bg-blue-50 p-6 rounded-lg shadow-md flex items-center space-x-4 cursor-pointer hover:shadow-xl hover:bg-blue-100 transition-all">
+                <div class="bg-blue-200 p-3 rounded-full pointer-events-none">
                     <i class="fas fa-user-graduate text-2xl text-blue-700"></i>
                 </div>
-                <div>
+                <div class="pointer-events-none">
                     <p class="text-sm font-medium text-blue-600">Total Estudiantes</p>
                     <h3 class="text-3xl font-bold text-gray-800" id="total-students">...</h3>
                 </div>
             </div>
-            <!-- Tarjeta Total Profesores -->
-            <div class="bg-green-50 p-6 rounded-lg shadow-md flex items-center space-x-4">
-                <div class="bg-green-200 p-3 rounded-full">
+
+            <div id="card-total-teachers" class="summary-card bg-green-50 p-6 rounded-lg shadow-md flex items-center space-x-4 cursor-pointer hover:shadow-xl hover:bg-green-100 transition-all">
+                <div class="bg-green-200 p-3 rounded-full pointer-events-none">
                     <i class="fas fa-chalkboard-teacher text-2xl text-green-700"></i>
                 </div>
-                <div>
+                <div class="pointer-events-none">
                     <p class="text-sm font-medium text-green-600">Total Profesores</p>
                     <h3 class="text-3xl font-bold text-gray-800" id="total-teachers">...</h3>
                 </div>
             </div>
-            <!-- Tarjeta Pagos Pendientes -->
-            <div class="bg-red-50 p-6 rounded-lg shadow-md flex items-center space-x-4">
-                <div class="bg-red-200 p-3 rounded-full">
+
+            <div id="card-pending-payments" class="summary-card bg-red-50 p-6 rounded-lg shadow-md flex items-center space-x-4 cursor-pointer hover:shadow-xl hover:bg-red-100 transition-all">
+                <div class="bg-red-200 p-3 rounded-full pointer-events-none">
                     <i class="fas fa-file-invoice-dollar text-2xl text-red-700"></i>
                 </div>
-                <div>
+                <div class="pointer-events-none">
                     <p class="text-sm font-medium text-red-600">Pagos Pendientes</p>
                     <h3 class="text-3xl font-bold text-gray-800" id="pending-payments">...</h3>
                 </div>
             </div>
-            <!-- Tarjeta Total Cursos -->
-            <div class="bg-yellow-50 p-6 rounded-lg shadow-md flex items-center space-x-4">
-                <div class="bg-yellow-200 p-3 rounded-full">
+
+            <div id="card-total-courses" class="summary-card bg-yellow-50 p-6 rounded-lg shadow-md flex items-center space-x-4 cursor-pointer hover:shadow-xl hover:bg-yellow-100 transition-all">
+                <div class="bg-yellow-200 p-3 rounded-full pointer-events-none">
                     <i class="fas fa-book text-2xl text-yellow-700"></i>
                 </div>
-                <div>
+                <div class="pointer-events-none">
                     <p class="text-sm font-medium text-yellow-600">Total Cursos</p>
                     <h3 class="text-3xl font-bold text-gray-800" id="total-courses">...</h3>
                 </div>
             </div>
+            
         </div>
     </div>
 
-    <!-- Sección de Listado de Estudiantes -->
     <div class="bg-white p-6 rounded-lg shadow-md">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-4">
-            <h2 class="text-2xl font-bold text-gray-800">Listado de Estudiantes</h2>
-            <div class="flex items-center space-x-4 mt-4 md:mt-0">
-                <input type="text" placeholder="Buscar..." class="w-full md:w-auto px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors flex items-center">
-                    <i class="fas fa-plus mr-2"></i>Nuevo
-                </button>
-            </div>
+        <div class="flex flex-wrap items-center space-x-2 mb-4 border-b border-gray-200 pb-4">
+            <h2 class="text-xl font-bold text-gray-700 mr-4">Acciones</h2>
+            <button id="show-academic-management-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded transition-colors text-sm">
+                <i class="fas fa-sitemap mr-2"></i>Gestión Académica
+            </button>
+            <button id="show-all-students-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors text-sm">
+                <i class="fas fa-users mr-2"></i>Ver todos los Estudiantes
+            </button>
         </div>
+        
+        <div id="admin-breadcrumbs" class="flex items-center text-sm text-gray-500 mb-4"></div>
+        <h2 id="admin-title" class="text-2xl font-bold text-gray-800 mb-6"></h2>
+        <div id="admin-content-area" class="bg-gray-50 p-4 rounded-lg shadow-inner min-h-[400px]"></div>
+    </div>
+</div>
 
-        <!-- Tabla de Estudiantes -->
-        <div class="overflow-x-auto">
-            <table class="min-w-full bg-white">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre Completo</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Correo</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Carrera</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado de Pago</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="students-table-body" class="divide-y divide-gray-200">
-                    <tr><td colspan="5" class="text-center p-6 text-gray-500">Cargando estudiantes...</td></tr>
-                </tbody>
-            </table>
+<div id="assignTeacherModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-md animate-fade-in-up">
+        <h3 class="text-xl font-bold mb-4">Asignar/Cambiar Profesor</h3>
+        <p class="text-sm text-gray-600 mb-2">Seleccione un profesor para la asignatura.</p>
+        <select id="teacher-select" class="w-full p-2 border rounded mb-4"></select>
+        <div class="flex justify-end space-x-2">
+            <button id="cancel-assign-teacher" class="bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">Cancelar</button>
+            <button id="save-assign-teacher" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">Guardar Cambios</button>
         </div>
     </div>
 </div>
 
+<div id="addStudentModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-lg animate-fade-in-up">
+        <h3 class="text-xl font-bold mb-4">Añadir Estudiante a la Asignatura</h3>
+        <input type="text" id="student-search" placeholder="Buscar estudiante por nombre..." class="w-full p-2 border rounded mb-4">
+        <div id="available-students-list" class="max-h-60 overflow-y-auto border rounded p-2 bg-gray-50"></div>
+        <div class="flex justify-end space-x-2 mt-4">
+            <button id="cancel-add-student" class="bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">Cerrar</button>
+        </div>
+    </div>
+</div>
+<div id="viewSubjectsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-lg animate-fade-in-up">
+        <h3 id="subjects-modal-title" class="text-xl font-bold mb-4">Asignaturas Inscritas</h3>
+        <div id="student-subjects-list" class="max-h-60 overflow-y-auto border rounded p-2 bg-gray-50">
+            </div>
+        <div class="flex justify-end space-x-2 mt-4">
+            <button id="close-subjects-modal" class="bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">Cerrar</button>
+        </div>
+    </div>
+</div>

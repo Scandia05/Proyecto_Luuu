@@ -79,9 +79,13 @@ $userRole = $_SESSION['user_role'];
         </div>
     </main>
 
-    <!-- Script para cargar datos del admin si es necesario -->
+    <!-- Cargar scripts específicos del rol -->
     <?php if ($userRole === 'administrador'): ?>
         <script src="js/admin.js"></script>
+    <?php elseif ($userRole === 'estudiante'): ?>
+        <script src="js/student.js"></script>
+    <?php elseif ($userRole === 'profesor'): ?>
+        <script src="js/teacher.js"></script>
     <?php endif; ?>
 
 </body>

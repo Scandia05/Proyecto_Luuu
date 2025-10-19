@@ -12,32 +12,25 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'administrador') 
 require_once '../config/db.php';
 
 try {
-    // Contar total de estudiantes
-    $stmt_students = $pdo->query("SELECT COUNT(id) as total FROM users WHERE role = 'estudiante'");
-    $total_students = $stmt_students->fetchColumn();
+    // Consulta única y optimizada para obtener todas las estadísticas a la vez
+    $query = "
+        SELECT
+            (SELECT COUNT(id) FROM users WHERE role = 'estudiante') AS total_students,
+            (SELECT COUNT(id) FROM users WHERE role = 'profesor') AS total_teachers,
+            (SELECT COUNT(user_id) FROM students WHERE payment_status = 'pendiente') AS pending_payments,
+            (SELECT COUNT(id) FROM subjects) AS total_courses
+    ";
+    
+    // Ejecutar la consulta y obtener la única fila de resultados
+    $stmt = $pdo->query($query);
+    $stats = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Contar total de profesores
-    $stmt_teachers = $pdo->query("SELECT COUNT(id) as total FROM users WHERE role = 'profesor'");
-    $total_teachers = $stmt_teachers->fetchColumn();
-
-    // Contar pagos pendientes
-    $stmt_pending = $pdo->query("SELECT COUNT(user_id) as total FROM students WHERE payment_status = 'pendiente'");
-    $pending_payments = $stmt_pending->fetchColumn();
-
-    // Contar total de cursos/materias
-    $stmt_subjects = $pdo->query("SELECT COUNT(id) as total FROM subjects");
-    $total_courses = $stmt_subjects->fetchColumn();
-
-    $stats = [
-        'total_students' => $total_students,
-        'total_teachers' => $total_teachers,
-        'pending_payments' => $pending_payments,
-        'total_courses' => $total_courses
-    ];
-
+    // Enviar la respuesta JSON con las estadísticas
     echo json_encode(['success' => true, 'stats' => $stats]);
 
 } catch (PDOException $e) {
+    // Manejo de errores de la base de datos
+    // En un entorno de producción, sería bueno registrar el error: error_log($e->getMessage());
     echo json_encode(['success' => false, 'message' => 'Error al consultar la base de datos para las estadísticas.']);
 }
 ?>
